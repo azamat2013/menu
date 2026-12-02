@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lazzat Kiosk - Interaktiv Menyu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="kiosk-wrapper">
+        <!-- Yuqori navigatsiya paneli -->
+        <header class="top-navbar">
+            <div class="nav-left">
+                <span class="brand-title">MENU</span>
+                <ul class="top-links">
+                    <li class="top-link active" data-filter="all">BARCHASI</li>
+                    <li class="top-link" data-filter="uzbek">ASOSIY TAOMLAR</li>
+                    <li class="top-link" data-filter="fastfood">FAST FOOD</li>
+                    <li class="top-link" data-filter="drinks">ICHIMLIKLAR</li>
+                    <li class="top-link" data-filter="dessert">SHIRINLIKLAR</li>
+                </ul>
+            </div>
+
+            <div class="nav-right">
+                <div class="search-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Taom qidirish...">
+                </div>
+                <button class="admin-trigger-btn" id="openAdminBtn">🔐 ADMIN PANEL</button>
+                <button class="icon-btn cart-btn" id="scrollCartBtn" title="Savat">🛒 <span id="cartCount">0</span></button>
+            </div>
+        </header>
+
+        <!-- Bo'lim sarlavhasi -->
+        <div class="section-header">
+            <h2 id="sectionTitle">BESTSELLERS</h2>
+            <div class="view-controls">
+                <span class="active-view">⊞</span>
+                <span>☰</span>
+            </div>
+        </div>
+
+        <!-- Asosiy kontent: Chapda ovqatlar, O'ngda hisob-kitob -->
+        <div class="content-layout">
+            <main class="menu-grid" id="menuGrid">
+                <!-- Taom kartochkalari JavaScript orqali chiqadi -->
+            </main>
+
+            <!-- O'ng tomon hisob-kitob paneli -->
+            <aside class="billing-panel" id="billingPanel">
+                <div class="billing-header">
+                    <h3>🧾 HISOB-KITOB</h3>
+                    <button class="clear-cart-btn" id="clearCartBtn">Tozalash</button>
+                </div>
+
+                <div class="cart-items" id="cartItems">
+                    <div class="cart-empty">Savat hozircha bo'sh. Taom qo'shing!</div>
+                </div>
+
+                <div class="billing-summary">
+                    <div class="summary-row">
+                        <span>Taomlar soni:</span>
+                        <strong id="totalItemsCount">0 ta</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Xizmat haqi (10%):</span>
+                        <strong id="serviceFeeAmount">0 UZS</strong>
+                    </div>
+                    <div class="summary-row total-row">
+                        <span>JAMI TO'LOV:</span>
+                        <strong id="grandTotalAmount">0 UZS</strong>
+                    </div>
+                    <button class="checkout-btn" id="checkoutBtn">Buyurtmani yakunlash ✅</button>
+                    <div class="order-message" id="orderMessage"></div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Pastki kategoriya tugmalari -->
+        <footer class="bottom-categories" id="bottomCategories">
+            <button class="cat-pill active" data-category="all">BARCHASI</button>
+            <button class="cat-pill" data-category="uzbek">O'ZBEK TAOMLARI</button>
+            <button class="cat-pill" data-category="korean">KOREYS TAOMLARI</button>
+            <button class="cat-pill" data-category="fastfood">FAST FOOD</button>
+            <button class="cat-pill" data-category="sushi">SUSHI</button>
+            <button class="cat-pill" data-category="dessert">SHIRINLIKLAR</button>
+            <button class="cat-pill" data-category="drinks">ICHIMLIKLAR</button>
+        </footer>
+    </div>
+
+    <!-- Admin parol oynasi -->
+    <div class="modal-overlay" id="passwordModal">
+        <div class="modal-box small-modal">
+            <div class="modal-header">
+                <h3>🔐 Admin kirish</h3>
+                <button class="close-modal-btn" id="closePassModal">✕</button>
+            </div>
+            <p class="modal-sub">Admin panelga kirish uchun parolni kiriting:</p>
+            <input type="password" id="adminPasswordInput" class="modal-input" placeholder="Parolni kiriting...">
+            <div class="error-text" id="passError"></div>
+            <button class="gold-btn full-width" id="loginAdminBtn">Kirish</button>
+        </div>
+    </div>
+
+    <!-- Admin boshqaruv paneli -->
+    <div class="modal-overlay" id="adminPanelModal">
+        <div class="modal-box large-modal">
+            <div class="modal-header">
+                <h3>⚙️ ADMIN BOSHQARUV PANELI</h3>
+                <button class="close-modal-btn" id="closeAdminPanel">✕</button>
+            </div>
+
+            <div class="admin-stats" id="adminStats"></div>
+
+            <form class="add-dish-form" id="addDishForm">
+                <h4>➕ Yangi taom qo'shish</h4>
+                <div class="form-grid">
+                    <input type="text" id="newDishName" placeholder="Taom nomi (masalan: Shovla)" required>
+                    <select id="newDishCategory" required>
+                        <option value="uzbek">O'zbek taomlari</option>
+                        <option value="korean">Koreys taomlari</option>
+                        <option value="fastfood">Fast Food</option>
+                        <option value="sushi">Sushi</option>
+                        <option value="dessert">Shirinliklar</option>
+                        <option value="drinks">Ichimliklar</option>
+                    </select>
+                    <input type="number" id="newDishPrice" placeholder="Narxi so'mda (masalan: 35000)" required>
+                    <input type="text" id="newDishTag" placeholder="Belgi (masalan: YANGI)">
+                </div>
+                <input type="url" id="newDishImage" placeholder="Rasm havolasi (https://...)" required>
+                <input type="text" id="newDishDesc" placeholder="Qisqacha tavsifi..." required>
+                <button type="submit" class="gold-btn">Taomni menyuga qo'shish</button>
+            </form>
+
+            <div class="admin-dish-list-section">
+                <h4>📋 Mavjud taomlar ro'yxati</h4>
+                <div class="admin-dish-list" id="adminDishList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
